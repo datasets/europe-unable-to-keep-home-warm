@@ -130,7 +130,8 @@
             "axis": {
               "title": null,
               "format": "d",
-              "tickCount": 12
+              "tickCount": 12,
+              "labelFlush": false
             }
           },
           "y": {
