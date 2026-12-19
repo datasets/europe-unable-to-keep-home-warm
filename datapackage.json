@@ -1,0 +1,185 @@
+{
+  "name": "europe-unable-to-keep-home-warm",
+  "title": "People Unable to Keep Their Home Warm in European Countries since 2003",
+  "description": "The 2022 energy shock reversed a decade of progress: the share of people in the EU who could not keep their home adequately warm rose from 6.9% in 2021 to 10.6% in 2023, and was still 8.8% in 2025. One in five people below the poverty line could not. The share by country since 2003, for everyone and for people below and above the poverty line, from Eurostat's survey of income and living conditions. Updated annually.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Inability to keep home adequately warm (ilc_mdes01), EU statistics on income and living conditions (EU-SILC)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/ilc_mdes01/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "unable-to-keep-home-warm",
+      "path": "data/unable-to-keep-home-warm.csv",
+      "title": "Share of people unable to keep their home adequately warm, by country",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "geo_code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "geo_code",
+            "type": "string",
+            "description": "Eurostat geography code (EL is Greece; EU27_2020 the EU of 27)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or area name."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Survey year."
+          },
+          {
+            "name": "total_pct",
+            "type": "number",
+            "description": "People who say their household cannot afford to keep the home adequately warm, per cent of the population."
+          },
+          {
+            "name": "below_poverty_line_pct",
+            "type": "number",
+            "description": "Same, among people with income below the poverty line (60% of the national median equivalised income), per cent."
+          },
+          {
+            "name": "above_poverty_line_pct",
+            "type": "number",
+            "description": "Same, among people with income at or above the poverty line, per cent."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Eurostat's flags on the total figure: break in series, estimated, provisional, low reliability, not significant."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "eu-trend",
+      "title": "The 2022 energy shock reversed a decade of progress in keeping homes warm",
+      "description": "Share of people in the EU (27 countries) unable to keep their home adequately warm, all people and people below the poverty line, per cent, since 2010 (Eurostat, EU-SILC; EU figures before 2019 are Eurostat estimates).",
+      "resources": [
+        "unable-to-keep-home-warm"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.geo_code == 'EU27_2020'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "fold": [
+              "total_pct",
+              "below_poverty_line_pct"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "filter": "datum.v != null && datum.v !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.v)",
+            "as": "pct"
+          },
+          {
+            "calculate": "datum.k == 'total_pct' ? 'All people' : 'People below the poverty line'",
+            "as": "Group"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5,
+          "point": {
+            "size": 18
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 2010,
+              "nice": false
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 12
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 0
+            },
+            "axis": {
+              "title": "Unable to keep home adequately warm (%)"
+            }
+          },
+          "color": {
+            "field": "Group",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "All people",
+                "People below the poverty line"
+              ],
+              "range": [
+                "#111827",
+                "#c2410c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Group"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "pct",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "%"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
