@@ -2,9 +2,9 @@ The 2022 energy shock reversed a decade of progress in keeping European homes wa
 
 ## What stands out
 
-- **Southern and eastern Europe fare worst**: in 2025 the share was highest in Greece (18%), Lithuania (17%), Bulgaria (16%), Spain (16%) and Portugal (16%), and lowest in Finland (2.6%), Estonia and Poland (about 3%).
-- **France doubled**: from 6% in 2021 to 12% in 2023, and still 11.5% in 2025, above the EU average.
-- **Some countries have improved enormously**: in Bulgaria the share fell from 70% in 2005 to 16% in 2025, and in Poland from 34% to 3%.
+- **Southern and eastern Europe fare worst**: in 2025 the share among EU countries was highest in Greece (18%), Lithuania (17%), Bulgaria (16%), Spain (16%) and Portugal (16%), and lowest in Finland (2.6%), Estonia and Poland (about 3%).
+- **France doubled**: from 6% in 2021 to 12% in 2023 (its 2022 figure has a break in method), and still 11.5% in 2025, above the EU average.
+- **Some countries have improved enormously**: in Bulgaria the share fell from 70% in 2006 to 16% in 2025, and in Poland from 34% to 3%.
 
 ## Data
 
