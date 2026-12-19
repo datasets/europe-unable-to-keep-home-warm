@@ -157,6 +157,10 @@
                 "#111827",
                 "#8b929d"
               ]
+            },
+            "legend": {
+              "orient": "top",
+              "direction": "vertical"
             }
           },
           "tooltip": [
